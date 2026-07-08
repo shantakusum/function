@@ -1,0 +1,261 @@
+//Prototype ek object hai jahan shared methods/properties rakhe jaate hain. Jab kisi object me property nahi milti, 
+// JavaScript prototype chain me search karta hai.
+
+// prototype  → Function ki property hai.
+
+// __proto__  → Object ka link hai uske prototype object tak.
+
+// u1.__proto__ === User.prototype   //true
+
+..................... problem bina prototype k ............................
+
+function User(name) {
+  this.name = name;
+
+  this.sayHi = function () {
+    console.log("Hi " + this.name);
+  };
+}
+
+const u1 = new User("Ram");  // u1 ke paas alag sayHi function
+const u2 = new User("Sita"); // u2 ke paas alag sayHi function
+
+yaha memory waste hoti hai....
+
+............................. prototype k sath.............................
+
+function User(name) {
+  this.name = name;
+}
+
+User.prototype.sayHi = function () {
+  console.log("Hi " + this.name);
+};
+
+const u1 = new User("Ram");
+const u2 = new User("Sita");
+
+Ab u1 aur u2 dono same sayHi function share karte hain.
+
+..................... Prototype work kaishe krta hai..........................
+
+const arr = [1, 2, 3];
+
+console.log(arr.length);
+console.log(arr.push);
+
+Question: push() humne array me add kab kiya?
+
+Kabhi nahi.
+
+JavaScript automatically prototype me dhoondhta hai.
+
+Internally:
+
+arr
+ ↓
+Array.prototype
+ ↓
+Object.prototype
+ ↓
+null
+
+Is chain ko Prototype Chain kehte hain.
+
+........................ Example ...............................
+
+const user = {
+  name: "Ram"
+};
+
+console.log(user.toString());
+
+toString() user object me nahi hai.
+
+JavaScript:
+
+ 1)user me dhoondo ❌
+
+ 2)Object.prototype me dhoondo ✅
+
+Mil gaya.
+
+Visual
+u1
+ ↓
+User.prototype
+ ↓
+Object.prototype
+ ↓
+null
+
+Jab likhte ho:
+
+u1.sayHi();
+
+JavaScript:
+
+u1 me sayHi dhoondo ❌
+
+User.prototype me sayHi dhoondo ✅
+
+Mil gaya to execute kar deta hai.
+
+.................................. Interview Questions..........................
+
+function User(name) {
+  this.name = name;
+}
+
+const u1 = new User("Ram");
+
+console.log(u1.__proto__ === User.prototype);
+
+Output: true
+Kyunki u1 ka prototype User.prototype hai.
+
+........................... Prototype v/s _proto_ ................................
+
+1. prototype
+
+Sirf functions ke paas hota hai.
+
+function User() {}
+console.log(User.prototype);
+
+Output:
+
+{
+  constructor: User
+}
+prototype wo object hai jo future objects share karenge.
+
+2. __proto__
+
+Har object ke paas hota hai.
+
+const obj = {};
+console.log(obj.__proto__);
+
+Output: Object.prototype
+
+__proto__  batata hai ki object kis prototype se linked hai.
+
+
+........................... Example ................................
+
+function User(name) {
+  this.name = name;
+}
+const u1 = new User("Ram"); yaha u1 User k prototype se linked hai
+
+Internally:
+
+u1
+ │
+ └── __proto__
+          │
+          ▼
+    User.prototype
+
+.................................................................................
+1) Function
+
+  function User() {}
+
+Iske paas:
+
+User.prototype
+
+✅ hota hai.
+
+2) Object
+
+    const u1 = new User();
+
+Iske paas:
+
+u1.__proto__
+
+✅ hota hai.
+
+Relationship
+function User() {}
+
+const u1 = new User();
+u1.__proto__ === User.prototype
+
+Output:
+
+true
+
+Ye sabse famous prototype question hai.
+
+Visual
+Function
+User
+  │
+  └── prototype
+          │
+          ▼
+      { sayHi() }
+
+Object
+u1
+  │
+  └── __proto__
+          │
+          ▼
+      User.prototype
+
+Interview One-Liner
+
+1. prototype  → Function ki property hai.
+
+2. __proto__  → Object ka link hai uske prototype object tak.
+
+3. object.__proto__ === Function.prototype
+...........................................Important................................
+
+Interview Question
+
+console.log(Object.prototype.__proto__);
+
+Output:
+
+null
+
+Kyunki Object.prototype prototype chain ka last object hai.
+
+...........................................................................................
+
+Array
+  ↓
+Object.prototype
+
+Function
+  ↓
+Object.prototype
+
+Custom Object
+  ↓
+Object.prototype
+
+...........................................................................................
+
+Yaad rakhne ka shortcut
+
+Object.prototype = Sab objects ka common parent
+
+Object.prototype.__proto__ = null
+
+🔥 Sabse important interview line:
+
+const obj = {};
+obj.__proto__ === Object.prototype
+
+Output:
+
+true
+...................................................................................
+

@@ -1,0 +1,69 @@
+//Closure matlab function apne outer scope ke variables ko yaad rakhta hai, chahe outer function execute ho chuka ho.
+
+//A closure is a function that remembers and can access variables from its outer lexical scope even after the outer function has finished execution.
+
+function counter() {
+  let count = 0;
+
+  return function () {
+    count++;
+    console.log(count);
+  };
+}
+
+const inc = counter();
+
+inc(); // 1
+inc(); // 2
+inc(); // 3
+
+
+Step 1
+// const inc = outer();
+
+// outer() chala.
+
+// let count = 0;
+
+// Aur inner function return ho gaya.
+
+Step 2
+
+// Ab normally outer() khatam ho gaya.
+
+// Lekin inner function ko count chahiye.
+
+// Isliye JavaScript count ko memory me rakhta hai.
+
+// Yehi closure hai.
+
+Step 3
+// inc();
+
+// inner() run hua.
+
+// Usne count ko access kiya:
+
+function createCounter() {
+  let count = 0;
+
+  return {
+    increment() {
+      count++;
+      console.log(count);
+    },
+    decrement() {
+      count--;
+      console.log(count);
+    }
+  };
+}
+
+const c = createCounter();
+
+c.increment();
+c.increment();
+c.decrement();
+c.increment(); // 1 2 1 2
+ 
+//increment() aur decrement() functions ne outer function createCounter() ke variable count ko retain karke closure create kiya hai.

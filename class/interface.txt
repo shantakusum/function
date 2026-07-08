@@ -1,0 +1,125 @@
+✅ Haan, Abstract Class aur Interface ka purpose kaafi similar lagta hai, kyunki dono hi rules define karte hain.
+
+Lekin important differences hain.
+
+.........................Interface.............................
+
+Sirf batata hai kya hona chahiye.
+
+interface Animal {
+  speak(): void;
+}
+
+Class:
+
+class Dog implements Animal {
+  speak() {
+    console.log("Bark");
+  }
+}
+
+.................Interface me implementation nahi hoti.....................
+
+......................Abstract Class....................................
+
+/////////// Rules bhi define kar sakti hai aur implementation bhi de sakti hai.\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+
+abstract class Animal {
+  abstract speak(): void;
+
+  eat() {
+    console.log("Eating...");
+  }
+}
+
+Class:
+
+class Dog extends Animal {
+  speak() {
+    console.log("Bark");
+  }
+}
+
+///////////////////Yahan eat() ready-made mil gaya.\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+...............................................................................................
+Easy Comparison
+Interface
+interface Animal {
+  speak(): void;
+}
+
+Matlab:
+
+Har animal ko speak() dena hi padega.
+
+Lekin eat() ka code nahi diya.
+
+Abstract Class/////////////
+
+
+abstract class Animal {
+  abstract speak(): void;
+
+  eat() {
+    console.log("Eating...");
+  }
+}
+
+Matlab:
+
+speak() tum banao
+eat() main de raha hu
+
+...................................................................................
+
+.........................Sabse Important Difference..............................
+
+
+1) Multiple Interfaces
+
+interface Fly {
+  fly(): void;
+}
+
+interface Swim {
+  swim(): void;
+}
+
+class Duck implements Fly, Swim {
+  fly() {}
+  swim() {}
+}
+
+✅ Possible
+
+1) Multiple Abstract Classes
+
+class Duck extends FlyAnimal, SwimAnimal
+
+❌ Not possible
+
+TypeScript/JavaScript me ek hi class extend kar sakte ho.
+
+Interview Answer
+
+..........Interface................
+
+1.Contract define karta hai.
+2.Implementation nahi deta.
+3.Multiple interfaces implement kar sakte ho.
+
+...................Abstract Class....................
+
+1.Contract + implementation dono de sakti hai.
+2.Variables, constructor, methods rakh sakti hai.
+3.Sirf ek abstract class extend kar sakte ho.
+
+...............Easy Rule....................
+
+Interface
+→ Kya hona chahiye
+
+Abstract Class
+→ Kya hona chahiye + kuch kaise hoga bhi
+
+Isliye dono similar hain, lekin Abstract Class zyada powerful hoti hai, aur Interface zyada flexible hota hai. 🚀

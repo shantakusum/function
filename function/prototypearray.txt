@@ -1,0 +1,110 @@
+Jab tum likhte ho:
+
+const arr = [1, 2, 3];
+
+To internally JavaScript isko aise banata hai:
+
+const arr = new Array(1, 2, 3);
+
+Yahan Array ek constructor function hai.
+
+Array.prototype kya hai?
+
+Array.prototype ek object hai jisme array ke common methods rakhe hote hain.
+
+console.log(Array.prototype);
+
+Isme methods hote hain:
+
+push()
+pop()
+map()
+filter()
+find()
+includes()
+slice()
+splice()
+forEach()
+...
+Example
+const arr = [1, 2, 3];
+
+arr.push(4);
+
+Question:
+
+push() arr ke andar kaha se aaya?
+
+JavaScript:
+
+arr me push dhoondo ❌
+
+Array.prototype me push dhoondo ✅
+
+Mil gaya.
+
+Check karo
+const arr = [1, 2, 3];
+
+console.log(arr.__proto__ === Array.prototype);
+
+Output:
+
+true
+Prototype Chain
+arr
+ ↓
+Array.prototype
+ ↓
+Object.prototype
+ ↓
+null
+
+Agar property arr me nahi mili to:
+
+Array.prototype me dhoondega
+Phir Object.prototype me
+Phir null
+Example
+const arr = [1, 2, 3];
+
+console.log(arr.toString());
+
+toString() Array.prototype ya Object.prototype chain se mil jata hai.
+
+Interview Question
+console.log(Array.prototype === [].__proto__);
+
+Output:
+
+true
+
+Kyunki:
+
+arr.__proto__
+        ↓
+Array.prototype
+Easy Definition
+
+Array.prototype ek object hai jisme arrays ke shared methods (push, pop, map, filter, etc.) stored hote hain. Har array object usi prototype ko share karta hai.
+
+Visual
+[1,2,3]
+    │
+    ▼
+Array.prototype
+    │
+    ├─ push()
+    ├─ pop()
+    ├─ map()
+    ├─ filter()
+    ▼
+Object.prototype
+    ▼
+null
+
+🔥 Yaad rakhne wali line:
+
+Array.prototype = arrays ke saare common methods ka ghar.
+
+Isiliye har array push(), pop(), map(), filter() use kar pata hai.

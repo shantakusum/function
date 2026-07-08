@@ -1,0 +1,86 @@
+super ko child class k constructor k andar top pe hi likhna hota hai 
+
+............................... Error .................................
+class Parent {
+  constructor(name) {
+    this.name = name;
+  }
+}
+
+class Child extends Parent {
+  constructor(name) {
+    this.age = 20; // ❌ Error
+    super(name);
+  }
+}//  Must call super constructor before accessing 'this'
+
+................................. Right ................................
+
+class Parent {
+  constructor(name) {
+    this.name = name;
+  }
+}
+
+class Child extends Parent {
+  constructor(name) {
+    super(name); // ✅ pehle
+    this.age = 20;
+  }
+}
+
+............................... kyun? .....................................
+
+Jab child class banti hai:
+
+ // class Child extends Parent
+
+to this object ko properly initialize karne ka kaam parent constructor karta hai.
+............................................................................................
+super()
+   ↓
+Parent constructor run
+   ↓
+this create/initialize
+   ↓
+ab this use kar sakte ho
+.............................................................................................
+Agar super() se pehle:
+
+this.age = 20;
+
+/////likh diya, to JavaScript ko abhi tak pata hi nahi hai ki this kis object ko refer kar raha hai.
+
+class Parent {
+  constructor(name) {
+    this.name = name;
+  }
+}
+
+class Child extends Parent {
+  constructor(name, age) {
+    super(name);
+    this.age = age;
+  }
+}
+
+const c = new Child("Ram", 20);
+
+console.log(c);
+
+........output........
+{
+  name: "Ram",
+  age: 20
+}
+
+......................... RUle .........................
+extends + constructor
+       ↓
+super() sabse pehle
+       ↓
+phir this use karo
+
+''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
+super() parent constructor ko call karta hai aur child class me this initialize karne ke liye zaruri hota hai.
+ Isliye this use karne se pehle super() call karna mandatory hai. ✅

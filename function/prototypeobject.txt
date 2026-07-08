@@ -1,0 +1,93 @@
+Object.prototype kya hai?
+
+Object.prototype JavaScript ka base/root prototype object hai.
+
+Lagbhag har object aakhir me Object.prototype se inherit karta hai.
+
+Example
+const user = {
+  name: "Ram"
+};
+
+console.log(user.toString());
+
+Question:
+
+toString() humne user me to banaya nahi, phir kaha se aaya?
+
+JavaScript search karta hai:
+
+user
+ ↓
+Object.prototype
+
+Aur toString() wahan mil jata hai.
+
+Dekho
+console.log(Object.prototype);
+
+Isme methods hote hain:
+
+toString()
+hasOwnProperty()
+valueOf()
+isPrototypeOf()
+...
+Prototype Chain
+const user = {
+  name: "Ram"
+};
+
+Internally:
+
+user
+ ↓
+Object.prototype
+ ↓
+null
+Check
+const user = {};
+
+console.log(user.__proto__ === Object.prototype);
+
+Output:
+
+true
+
+Array ke saath
+const arr = [1, 2, 3];
+
+Chain:
+
+arr
+ ↓
+Array.prototype
+ ↓
+Object.prototype
+ ↓
+null
+
+Isliye array ko bhi toString() mil jata hai.
+
+Function ke saath
+function greet() {}
+
+Chain:
+
+greet
+ ↓
+Function.prototype
+ ↓
+Object.prototype
+ ↓
+null
+
+Interview Question
+
+console.log(Object.prototype.__proto__);
+
+Output:
+
+null
+
+Kyunki Object.prototype prototype chain ka last object hai.

@@ -1,0 +1,120 @@
+Easy Rule
+function outer() {
+  setTimeout(() => {
+    return "Ram";
+  }, 0);
+}
+
+Yahan: return "Ram"
+❌ outer() ko return nahi kar raha
+
+✅ callback function ko return kar raha hai
+
+Isliye:
+
+console.log(outer());
+
+Output: undefined
+
+Agar callback se value bahar laani ho, to callback, Promise, ya async/await use karte hain; simple return se nahi aati. 👍
+
+..................................................asynchronous code me:(setTimeut, setInterval..etc)....................................................
+
+1) return ❌
+2) callback ✅
+3) Promise ✅
+4) async/await ✅
+
+use karte hain.
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+setTimeout ke andar se value simple return se bahar nahi aa sakti, kyunki wo baad me execute hota hai.
+
+❌ Ye kaam nahi karega
+function getData() {
+  setTimeout(() => {
+    return "Shanta";
+  }, 1000);
+}
+
+console.log(getData());
+
+Output: undefined
+
+.............................1. Callback se............................................
+function getData(callback) {
+  setTimeout(() => {
+    callback("Shanta");
+  }, 1000);
+}
+
+getData((data) => {
+  console.log(data);
+});
+
+Output: Shanta
+
+Yahan value callback ke through bahar aayi.
+
+.................................................2. Promise se...............................
+function getData() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve("Shanta");
+    }, 1000);
+  });
+}
+
+getData().then((data) => {
+  console.log(data);
+});
+
+Output: Shanta
+
+...................................................3. Async/Await se............................................
+function getData() {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve("Shanta");
+    }, 1000);
+  });
+}
+
+async function showData() {
+  const data = await getData();
+  console.log(data);
+}
+
+showData();
+
+Output: Shanta
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+.................................Easy Analogy.........................................
+
+Socho:
+
+setTimeout(() => {
+  return "Shanta";
+}, 1000);
+
+setTimeout ek courier service jaisa hai.
+
+Tumne order diya aur function turant chala gaya.
+
+1 second baad courier aaya (callback run hua).
+
+Ab jo parcel ("Shanta") aaya, wo us callback ke paas hai.
+
+Jo function pehle hi ghar se chala gaya tha, usko parcel wapas nahi de sakte.
+
+Isliye asynchronous code me:
+
+return ❌
+callback ✅
+Promise ✅
+async/await ✅
+
+use karte hain.

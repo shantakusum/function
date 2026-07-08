@@ -1,0 +1,83 @@
+return inside setTimeout
+↓
+callback function ko return karta hai
+
+return outside function ko nahi karta
+
+Isliye setTimeout ke andar return lag sakta hai, lekin us value ko directly bahar nahi nikaal sakte.
+ Uske liye callback, Promise, ya async/await use karte hain. 🚀
+
+..................................... simple example se samajhte hain..................................
+
+function test() {
+  return "Ram";
+}
+console.log(test());
+
+Output: Ram
+
+(Yahan return test function ko value wapas de raha hai.)
+
+...................................Ab setTimeout dekho:..................................
+
+function test() {
+  setTimeout(() => {
+    return "Ram";
+  }, 0);
+}
+console.log(test());
+
+Output: undefined
+
+Tum soch sakti ho:
+
+"Maine to return "Ram" likha tha, fir undefined kyu?"
+
+...................................Kyunki ye:..........................................
+
+ return "Ram";
+
+ test() function se return nahi ho raha.
+
+ Ye sirf is function se return ho raha hai:
+
+() => {
+  return "Ram";
+}
+
+///////////////////////////////////Yani callback function se.
+
+...............Isko aise dekho:...............................
+
+function callback() {
+  return "Ram";
+}
+
+................setTimeout(callback, 0);
+
+{Yahan return "Ram" callback ko mil gaya.}
+
+.........Lekin setTimeout us value ko phenk deta hai (ignore kar deta hai)..........................
+
+
+................................Easy Rule...................................
+
+function outer() {
+  setTimeout(() => {
+    return "Ram";
+  }, 0);
+}
+
+Yahan: return "Ram"
+
+❌ outer() ko return nahi kar raha
+
+✅ callback function ko return kar raha hai
+
+Isliye:
+
+console.log(outer());
+
+Output: undefined
+
+..............Agar callback se value bahar laani ho, to callback, Promise, ya async/await use karte hain; simple return se nahi aati. 👍................
